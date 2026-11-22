@@ -5,7 +5,7 @@ flammability: 1
 heatCapacity: 0
 viscosity: 0.5
 temperature: 0.5
-blockReactive: false
+blockReactive: true
 gas: false
 
-research: core-shard
+research: brine

@@ -1,0 +1,11 @@
+color: FFFFFFFF
+
+explosiveness: 0.5
+flammability: 2.5
+heatCapacity: 0
+viscosity: 0.15
+temperature: 1.25
+blockReactive: true
+gas: true
+
+research: icher

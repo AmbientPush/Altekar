@@ -3,9 +3,9 @@ color: FFFFFFFF
 explosiveness: 0.2
 flammability: 1
 heatCapacity: 0
-viscosity: 0.75
+viscosity: 0.35
 temperature: 1
 blockReactive: false
 gas: false
 
-research: salt
+research: hydrocarbon

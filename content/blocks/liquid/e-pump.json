@@ -1,5 +1,5 @@
 type: Pump
-size: 3
+size: 2
 category: liquid
 squareSprite: false
 fogRadius: 2
@@ -10,7 +10,7 @@ requirements: [
 ]
 hasPower: true
 
-pumpAmount: 0.166666667
+pumpAmount: 0.05
 consumes: {
   power: 0.5
   liquidFlammable: {
@@ -26,3 +26,34 @@ researchCost: [
 ]
 
 conductivePower: true
+
+drawers: [
+  {
+    type: DrawDefault
+  }
+  {
+    type: DrawRegion
+    suffix: -fan
+    rotateSpeed: 2
+    rotate: true
+  }
+  {
+    type: DrawLiquidRegion
+    liquid: brine
+    suffix: -liq
+  }
+  {
+    type: DrawLiquidRegion
+    liquid: lava
+    suffix: -liq
+  }
+  {
+    type: DrawLiquidRegion
+    liquid: neo-nectar
+    suffix: -liq
+  }
+  {
+    type: DrawRegion
+    suffix: -top
+  }
+]

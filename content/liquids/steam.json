@@ -1,9 +1,9 @@
 color: D5E6F7FF
 
-explosiveness: 0
+explosiveness: 0.3
 flammability: 0
 heatCapacity: 0
-viscosity: 0.5
+viscosity: 0.2
 temperature: 0.75
 blockReactive: false
 gas: true

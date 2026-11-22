@@ -1,7 +1,7 @@
 color: FFFFFFFF
 
 explosiveness: 5
-flammability: 1
+flammability: 0.2
 heatCapacity: 0
 viscosity: 0
 temperature: 2.5

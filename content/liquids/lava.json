@@ -5,7 +5,7 @@ flammability: 0
 heatCapacity: 0
 viscosity: 0.75
 temperature: 1
-blockReactive: false
+blockReactive: true
 gas: false
 
 research: salt
