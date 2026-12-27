@@ -1,0 +1,132 @@
+type: PowerTurret
+recoil: 2, recoilTime: 90, cooldownTime: 180
+shootWarmupSpeed: 0.05, minWarmup: 0.5, warmupMaintainTime: 300
+
+size: 5, liquidCapacity: 60, buildTime: 300
+reload: 60, range: 480, rotateSpeed: 0.8
+shake: 2
+
+category: turret
+requirements: [
+  silicon/150
+]
+
+consumes: {
+  power: 1
+}
+
+shootX: 0, shootY: 0
+shoot: {
+  type: ShootBarrel
+  shots: 1
+  shotDelay: 0
+  //left, right, midright, midleft
+  barrels: [
+    -8, 20, 0,
+    8, 20, 0,
+    4, 20, 0,
+    -4, 20, 0
+  ]
+}
+recoils: 4
+
+shootType: {
+  type: LaserBoltBulletType
+  width: 4, height: 12
+  lifetime: 120, speed: 8, drag: 0.008
+  frontColor: f59fbc, backColor: d670af
+  damage: 50
+
+  shootEffect: [
+    {
+      type: RadialEffect
+      effectRotationOffset: 0
+      rotationOffset: -45
+      rotationSpacing: 30
+      amount: 3
+      effect: {
+        type: ParticleEffect
+        particles: 3
+        baseLength: 0
+        length: 180
+        lenFrom: 12
+        lenTo: 12
+        cone: 6
+        strokeFrom: 4
+        strokeTo: 0
+        line: true
+        interp: sineOut
+        lifetime: 25
+        colorFrom: f59fbc
+        colorTo: d670af
+      }
+    }
+    {
+      type: WaveEffect
+      sizeFrom: 0
+      sizeTo: 16
+      lifetime: 25
+      strokeFrom: 4
+      strokeTo: 0
+      colorFrom: f59fbc
+      colorTo: d670af
+      interp: sineOut
+    }
+  ]
+  hitEffect: {
+    type: WaveEffect
+    sizeFrom: 4
+    sizeTo: 12
+    lifetime: 25
+    strokeFrom: 4
+    strokeTo: 0
+    colorFrom: f59fbc
+    colorTo: d670af
+    interp: sineOut
+  }
+}
+
+drawer: [
+  {
+    type: DrawTurret
+    parts: [
+      //Barrels left, right, midright, midleft
+      {
+        type: RegionPart
+        suffix: "-bl"
+        recoilIndex: 0
+        moveY: -4
+        progress: recoil
+      }
+      {
+        type: RegionPart
+        suffix: "-br"
+        recoilIndex: 1
+        moveY: -4
+        progress: recoil
+      }
+      {
+        type: RegionPart
+        suffix: "-br"
+        recoilIndex: 2
+        x: -12
+        moveY: -4
+        progress: recoil
+      }
+      {
+        type: RegionPart
+        suffix: "-bl"
+        recoilIndex: 3
+        x: 12
+        moveY: -4
+        progress: recoil
+      }
+      {
+        type: RegionPart
+        suffix: "-"
+        moveY: 0
+        progress: recoil
+      }
+    ]
+  }
+]

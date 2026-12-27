@@ -1,6 +1,6 @@
-type: TiledFloor
+//type: TiledFloor
 type: Floor
-maxSize: 2
+//maxSize: 2
 variants: 2
 /*sizedRegions: [
   broken-metal-floor-plates11, broken-metal-floor-plates12
