@@ -1,7 +1,7 @@
 type: PowerTurret
 recoil: 2, recoilTime: 90, cooldownTime: 180
 shootWarmupSpeed: 0.000625, minWarmup: 0.075, warmupMaintainTime: 300
-
+linearWarmup: true
 size: 5, liquidCapacity: 60, buildTime: 300
 reload: 45, range: 480, rotateSpeed: 0.8
 shake: 2
@@ -70,14 +70,14 @@ shootType: {
   frontColor: f59fbc, backColor: d670af
   damage: 50
 
-  homingDelay: 30, homingRange: 64, homingPower: 0.004
+  homingDelay: 12, homingRange: 96, homingPower: 0.004
 
   shootEffect: [
     {
       type: RadialEffect
       effectRotationOffset: 0
-      rotationOffset: -30
-      rotationSpacing: 30
+      rotationOffset: -22
+      rotationSpacing: 22
       amount: 3
       effect: {
         type: ParticleEffect
@@ -245,8 +245,47 @@ drawer: [
             followParent: false
             baseRotation: 315
           }
+          {
+            offsetY: 6
+            type: ParticleEffect
+            particles: 2
+            cone: 2
+            baseLength: 0
+            length: 4
+            lenFrom: 4
+            lenTo: 4
+            strokeFrom: 2
+            strokeTo: 0.5
+            line: true
+            interp: sineOut
+            lifetime: 12
+            colorFrom: 54ee36
+            colorTo: 15833a
+
+            useRotation: true
+            rotWithParent: false
+            followParent: false
+            baseRotation: 15
+          }
         ]
       }
     ]
+  }
+  {
+    type: DrawParticles
+    particles: 45
+    blending: additive
+    particleLife: 45
+    particleSize: 6
+    sides: 4
+    particleRad: 20
+    fadeMargin: 5
+    particleInterp: exp5Out
+    particleRotation: 0
+    particleSizeInterp: slope
+    color: f59fbc
+    poly: false
+    rotateScl: 0.1
+    alpha: 100
   }
 ]
