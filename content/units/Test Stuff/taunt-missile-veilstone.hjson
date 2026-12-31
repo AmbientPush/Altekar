@@ -1,0 +1,127 @@
+type: missile
+template: MissileUnitType
+lifetime: 150
+speed: 3
+missileAccelTime: 30
+//accel: 0.75
+health: 600
+armor: 3
+flying: true
+wobble: false
+//playerControllable: true
+//controller: MissileAI
+homingDelay: 15
+rotateSpeed: 1
+
+trailLength: 24
+trailColor: e5776e
+trailScl: 1.5
+targetPriority: 0.5
+outlineRadius: 0
+
+abilities: [
+  {
+    type: ForceFieldAbility
+    sides: 6
+    rotation: 0
+    cooldown: 60
+    max: 600
+    regen: 0.75
+    radius: 24
+  }
+]
+
+weapons: [
+  {
+    x: 0, y: 0
+    shootX: 0, shootY: 0
+    xRand: 0, yRand: 0
+    reload: 30
+    shoot: {
+      firstShotDelay: 15
+    }
+    shootOnDeath: true
+    bullet: {
+      type: ExplosionBulletType
+      splashDamage: 250
+      splashDamagePierce: true
+      splashDamageRadius: 20
+      scaledSplashDamage: true
+      damage: 100
+      killShooter: true
+      range: 28
+      speed: 0
+      lifetime: 10
+
+      hitEffect: none
+      despawnEffect: none
+      shootEffect: sapExplosion
+      smokeEffect: none
+      chargeEffect: [
+        {
+          type: ParticleEffect
+          lenFrom: 12
+          lenTo: 12
+          cone: 180
+          strokeFrom: 4
+          strokeTo: 0
+          line: true
+          interp: sineOut
+          startDelay: 0
+          lifetime: 15
+          colorFrom: f5c496
+          colorTo: e5776e
+          particles: 7
+          baseLength: 30
+          length: -30
+        }
+        {
+          type: ParticleEffect
+          lenFrom: 12
+          lenTo: 12
+          cone: 180
+          strokeFrom: 4
+          strokeTo: 0
+          line: true
+          interp: sineOut
+          startDelay: 5
+          lifetime: 10
+          colorFrom: f5c496
+          colorTo: e5776e
+          particles: 7
+          baseLength: 30
+          length: -30
+        }
+        {
+          type: ParticleEffect
+          lenFrom: 12
+          lenTo: 12
+          cone: 180
+          strokeFrom: 4
+          strokeTo: 0
+          line: true
+          interp: sineOut
+          startDelay: 10
+          lifetime: 5
+          colorFrom: f5c496
+          colorTo: e5776e
+          particles: 7
+          baseLength: 30
+          length: -30
+        }
+        {
+          type: WaveEffect
+          interp: sineOut
+          sizeFrom: 30
+          sizeTo: 0
+          colorFrom: f5c496
+          colorTo: e5776e
+          startDelay: 0
+          lifetime: 15
+          strokeFrom: 2
+          strokeTo: 1
+        }
+      ]
+    }
+  }
+]
