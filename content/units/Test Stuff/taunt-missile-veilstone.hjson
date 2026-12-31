@@ -38,18 +38,18 @@ weapons: [
     xRand: 0, yRand: 0
     reload: 30
     shoot: {
-      firstShotDelay: 15
+      firstShotDelay: 5
     }
     shootOnDeath: true
     bullet: {
       type: ExplosionBulletType
       splashDamage: 250
       splashDamagePierce: true
-      splashDamageRadius: 20
+      splashDamageRadius: 40
       scaledSplashDamage: true
       damage: 100
       killShooter: true
-      range: 28
+      range: 44
       speed: 0
       lifetime: 10
 

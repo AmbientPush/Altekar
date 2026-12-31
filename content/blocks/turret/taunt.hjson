@@ -10,6 +10,9 @@ consumes: {
   power: 3
   liquid: phoenix-ichor/1
 }
+
+accurateDelay: false
+predictTarget: false
 reload: 20
 shoot: {
   firstShotDelay: 15
@@ -23,6 +26,7 @@ shoot: {
 }
 recoils: 2
 range: 425
+trackingRange: 450
 ammoTypes: {
   veilstone: {
     ammoMultiplier: 1
@@ -44,9 +48,13 @@ drawer: {
       recoilIndex: 0
       moves: [
         {
-          //type: PartMove
           y: -2
           progress: recoil
+        }
+        {
+          x: -2
+          y: -2
+          progress:  recoil
         }
       ]
     }
