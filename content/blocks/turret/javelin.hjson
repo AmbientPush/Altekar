@@ -1,6 +1,6 @@
 type: PowerTurret
 recoil: 2, recoilTime: 90, cooldownTime: 180
-shootWarmupSpeed: 0.000625, minWarmup: 0.075, warmupMaintainTime: 300
+shootWarmupSpeed: 0.00625, minWarmup: 0.28125, warmupMaintainTime: 300 //should have enough warmup after 3/4th of a second
 linearWarmup: true
 size: 5, liquidCapacity: 60, buildTime: 300
 reload: 45, range: 480, rotateSpeed: 0.8
@@ -70,7 +70,9 @@ shootType: {
   frontColor: f59fbc, backColor: d670af
   damage: 50
 
-  homingDelay: 12, homingRange: 96, homingPower: 0.004
+  homingDelay: 12, homingRange: 96, homingPower: 0.008
+
+  lightColor: f59fbc
 
   shootEffect: [
     {
@@ -83,8 +85,8 @@ shootType: {
         type: ParticleEffect
         particles: 3
         baseLength: 0
-        length: 180
-        lenFrom: 12
+        length: 90
+        lenFrom: 10
         lenTo: 12
         cone: 6
         strokeFrom: 4
@@ -100,23 +102,24 @@ shootType: {
       type: WaveEffect
       sizeFrom: 0
       sizeTo: 16
-      lifetime: 25
-      strokeFrom: 4
+      lifetime: 15
+      strokeFrom: 3
       strokeTo: 0
       colorFrom: f59fbc
       colorTo: d670af
       interp: sineOut
     }
   ]
+  smokeEffect: none
 
   hitEffect: [
     {
       type: WaveEffect
-      sizeFrom: 4
-      sizeTo: 12
+      sizeFrom: 6
+      sizeTo: 14
       lifetime: 15
-      strokeFrom: 4
-      strokeTo: 0
+      strokeFrom: 3
+      strokeTo: 1
       colorFrom: f59fbc
       colorTo: d670af
       interp: sineOut
@@ -125,12 +128,12 @@ shootType: {
       type: ParticleEffect
       particles: 8
       cone: 180
-      baseLength: 4
+      baseLength: 6
       length: 8
       lenFrom: 8
-      lenTo: 8
-      strokeFrom: 4
-      strokeTo: 0
+      lenTo: 4
+      strokeFrom: 3
+      strokeTo: 1
       line: true
       interp: sineOut
       lifetime: 15
@@ -142,150 +145,89 @@ shootType: {
   despawnEffect: none
 }
 
-drawer: [
-  {
-    type: DrawTurret
-    parts: [
-      //Barrels left, right, midright, midleft
-      {
-        type: RegionPart
-        suffix: "-bl"
-        recoilIndex: 0
-        moveY: -4
-        progress: recoil
-      }
-      {
-        type: RegionPart
-        suffix: "-br"
-        recoilIndex: 1
-        moveY: -4
-        progress: recoil
-      }
-      {
-        type: RegionPart
-        suffix: "-br"
-        recoilIndex: 3
-        x: -12
-        moveY: -4
-        progress: recoil
-      }
-      {
-        type: RegionPart
-        suffix: "-bl"
-        recoilIndex: 2
-        x: 12
-        moveY: -4
-        progress: recoil
-      }
-      {
-        type: RegionPart
-        suffix: "-"
-        moveY: 0
-        progress: recoil
-      }
-      {
-        type: EffectSpawnerPart
-        debugDraw: false
-
-        x: 0, y: -20
-        width: 2, height: 2
-
-        mirror: false
-
-        effectChance: 0.8
-        effectInterval: 4
-        effectIntervalFrom: 4
-        useProgress: true
-        progress: heat
-
-        effectRot: 0
-        effectRandRot: 0
-        effect: [
-          {
-            offsetY: 6
-            type: ParticleEffect
-            particles: 2
-            cone: 2
-            baseLength: 0
-            length: 4
-            lenFrom: 4
-            lenTo: 4
-            strokeFrom: 2
-            strokeTo: 0.5
-            line: true
-            interp: sineOut
-            lifetime: 12
-            colorFrom: f59fbc
-            colorTo: d670af
-
-            useRotation: true
-            rotWithParent: false
-            followParent: false
-            baseRotation: 135
-          }
-          {
-            offsetY: 6
-            type: ParticleEffect
-            particles: 2
-            cone: 2
-            baseLength: 0
-            length: 4
-            lenFrom: 4
-            lenTo: 4
-            strokeFrom: 2
-            strokeTo: 0.5
-            line: true
-            interp: sineOut
-            lifetime: 12
-            colorFrom: 54ee36
-            colorTo: 15833a
-
-            useRotation: true
-            rotWithParent: false
-            followParent: false
-            baseRotation: 315
-          }
-          {
-            offsetY: 6
-            type: ParticleEffect
-            particles: 2
-            cone: 2
-            baseLength: 0
-            length: 4
-            lenFrom: 4
-            lenTo: 4
-            strokeFrom: 2
-            strokeTo: 0.5
-            line: true
-            interp: sineOut
-            lifetime: 12
-            colorFrom: 54ee36
-            colorTo: 15833a
-
-            useRotation: true
-            rotWithParent: false
-            followParent: false
-            baseRotation: 15
-          }
-        ]
-      }
-    ]
-  }
-  {
-    type: DrawParticles
-    particles: 45
-    blending: additive
-    particleLife: 45
-    particleSize: 6
-    sides: 4
-    particleRad: 20
-    fadeMargin: 5
-    particleInterp: exp5Out
-    particleRotation: 0
-    particleSizeInterp: slope
-    color: f59fbc
-    poly: false
-    rotateScl: 0.1
-    alpha: 100
-  }
-]
+//TODO check if this is the correct outline color
+outlineColor: 2d2d2d
+drawer: {
+  type: DrawMulti
+  iconOverride: ["-icon"]
+  drawers: [
+    {
+      type: DrawTurret
+      parts: [
+        //Barrels left, right, midright, midleft
+        {
+          type: RegionPart
+          suffix: "-bl"
+          recoilIndex: 0
+          moveY: -4
+          progress: recoil
+        }
+        {
+          type: RegionPart
+          suffix: "-br"
+          recoilIndex: 1
+          moveY: -4
+          progress: recoil
+        }
+        {
+          type: RegionPart
+          suffix: "-br"
+          recoilIndex: 3
+          x: -12
+          moveY: -4
+          progress: recoil
+        }
+        {
+          type: RegionPart
+          suffix: "-bl"
+          recoilIndex: 2
+          x: 12
+          moveY: -4
+          progress: recoil
+        }
+        {
+          type: RegionPart
+          suffix: "-"
+          moveY: 0
+          progress: recoil
+        }
+      ]
+    }
+    {
+      type: DrawParticles
+      particles: 15
+      blending: additive
+      particleLife: 45
+      particleSize: 3
+      sides: 4
+      particleRad: 18
+      fadeMargin: 0.3
+      particleInterp: pow10Out
+      particleRotation: 0
+      particleSizeInterp: slope
+      color: f59fbc
+      poly: false
+      rotateScl: 0.1
+      alpha: 15
+      y: -17
+    }
+    {
+      type: DrawParticles
+      particles: 12
+      blending: additive
+      particleLife: 45
+      particleSize: 1.5
+      sides: 4
+      particleRad: 18
+      fadeMargin: 0.8
+      particleInterp: pow10Out
+      particleRotation: 0
+      particleSizeInterp: slope
+      color: f59fbc
+      poly: false
+      rotateScl: 0.15
+      alpha: 7
+      y: -17
+    }
+  ]
+}
