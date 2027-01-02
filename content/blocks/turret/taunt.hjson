@@ -1,5 +1,6 @@
 type: ItemTurret
 size: 2
+category: turret
 
 requirements: [
   copper/1
@@ -38,8 +39,12 @@ ammoPerShot: 3
 outlineRadius: 0
 drawer: {
   type: DrawTurret
+  iconOverride: ["-icon"]
   basePrefix: taunt-
   parts: [
+    {
+      suffix: -m-o
+    }
     {
       type: RegionPart
       suffix: -b-l

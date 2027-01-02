@@ -63,6 +63,9 @@ recoils: 4
   }
 ]*/
 
+inaccuracy: 0
+shootCone: 0.2
+
 shootType: {
   type: LaserBoltBulletType
   width: 4, height: 12
@@ -140,6 +143,22 @@ shootType: {
       colorFrom: f59fbc
       colorTo: d670af
     }
+    {
+      type: ParticleEffect
+      particles: 4
+      cone: 60
+      baseLength: 8
+      length: 20
+      lenFrom: 8
+      lenTo: 4
+      strokeFrom: 4
+      strokeTo: 1.5
+      line: true
+      interp: sineOut
+      lifetime: 15
+      colorFrom: f59fbc
+      colorTo: d670af
+    }
   ]
   despawnHit: true
   despawnEffect: none
@@ -200,7 +219,7 @@ drawer: {
       particleLife: 45
       particleSize: 3
       sides: 4
-      particleRad: 18
+      particleRad: 12
       fadeMargin: 0.3
       particleInterp: pow10Out
       particleRotation: 0
@@ -209,7 +228,7 @@ drawer: {
       poly: false
       rotateScl: 0.1
       alpha: 15
-      y: -17
+      y: 0
     }
     {
       type: DrawParticles
@@ -218,7 +237,7 @@ drawer: {
       particleLife: 45
       particleSize: 1.5
       sides: 4
-      particleRad: 18
+      particleRad: 12
       fadeMargin: 0.8
       particleInterp: pow10Out
       particleRotation: 0
@@ -227,7 +246,7 @@ drawer: {
       poly: false
       rotateScl: 0.15
       alpha: 7
-      y: -17
+      y: 0
     }
   ]
 }

@@ -1,0 +1,114 @@
+type: ItemTurret
+size: 4
+health: 2000
+category: turret
+
+requirements: [
+  null-crystal/1
+]
+
+reload: 45
+shoot: {
+  type: ShootBarrel
+  shots: 1
+  shotDelay: 0
+  barrels: [
+    -6, 18, 0
+    6, 18, 0
+  ]
+}
+shootX: 0
+shootY: 0
+xRand: 0
+ammoTypes: {
+  red-matter: {
+    type: EmptyBulletType
+    spawnUnit: anthicus-missile
+
+    shootEffect: [
+      {
+        type: ParticleEffect
+        particles: 6
+        followParent: false
+        cone: 30
+        baseLength: 0
+        length: 48
+        interp: pow2Out
+        sizeFrom: 4
+        sizeTo: 12
+        colorFrom: f59fbcaf, colorTo: d670af0e
+      }
+      {
+        type: ParticleEffect
+        particles: 6
+        followParent: false
+        cone: 30
+        baseLength: 0
+        length: 32
+        interp: pow2Out
+        sizeFrom: 2
+        sizeTo: 8
+        colorFrom: f59fbcaf, colorTo: d670af0e
+      }
+    ]
+  }
+}
+
+recoil: 0
+recoilTime: 30
+recoils: 2
+outlineRadius: 0
+drawer: {
+  type: DrawMulti
+  iconOverride: ["-icon"]
+  drawers: [
+    {
+      type: DrawTurret
+      basePrefix: "axon-"
+      parts: [
+        {
+          suffix: "-overhang-o"
+          y: 1.75
+        }
+        {
+          suffix: "-barrel"
+          x: 6, y: 3.25
+          recoilIndex: 0
+          moves: [
+            {
+              y: -2
+              progress: recoil
+            }
+            {
+              x: 1
+              y: -2
+              rot: 4
+              progress: recoil
+            }
+          ]
+        }
+        {
+          suffix: "-barrel"
+          x: -6, y: 3.25
+          recoilIndex: 1
+          moves: [
+            {
+              y: -2
+              progress: recoil
+            }
+            {
+              x: -1
+              y: -2
+              rot: -4
+              progress: recoil
+            }
+          ]
+        }
+        {
+          suffix: "-overhang"
+          y: 1.75
+        }
+      ]
+    }
+  ]  
+}
